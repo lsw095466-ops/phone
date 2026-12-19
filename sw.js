@@ -1,5 +1,5 @@
-const C='phone-v14';
-const F=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png','./wall.jpg','./p/feather.jpg','./p/duck.jpg','./p/jjajang.jpg','./p/sketch.jpg','./p/night.jpg'];
+const C='phone-v15';
+const F=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png','./wall.jpg','./wall-blur.jpg','./p/feather.jpg','./p/duck.jpg','./p/jjajang.jpg','./p/sketch.jpg','./p/night.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 /* the page itself: always try the network first so a new upload shows at once; offline, use the saved copy */
