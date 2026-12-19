@@ -64,8 +64,8 @@ html.strip .home.wall{background:linear-gradient(transparent 70%,#2a63b4 100%),u
 .cal{background:#fff!important;flex-direction:column;display:flex!important;align-items:center;justify-content:center}
 .cal b{font-size:10px;color:#ff3b30;font-weight:600;line-height:1}
 .cal em{font-style:normal;font-size:30px;color:#000;font-weight:300;line-height:1.05}
-.search{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,20px) + 116px);padding:6px 14px;border-radius:16px;background:rgb(255 255 255/.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;display:flex;gap:5px;align-items:center}
-.dock{position:absolute;z-index:1;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,20px) + 12px);height:92px;border-radius:34px;background:rgb(255 255 255/.16);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);display:flex;justify-content:space-around;align-items:center;padding:0 6px}
+.search{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),30px) + 116px);padding:6px 14px;border-radius:16px;background:rgb(255 255 255/.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;display:flex;gap:5px;align-items:center}
+.dock{position:absolute;z-index:1;left:12px;right:12px;bottom:calc(max(env(safe-area-inset-bottom,0px),30px) + 12px);height:92px;border-radius:34px;background:rgb(255 255 255/.16);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);display:flex;justify-content:space-around;align-items:center;padding:0 6px}
 .dock .app span{display:none}
 @media (min-width:520px){.search{bottom:132px}.dock{bottom:28px}}
 </style>
@@ -80,8 +80,8 @@ html.strip .home.wall{background:linear-gradient(transparent 70%,#2a63b4 100%),u
 .lock.drag{transition:none}
 .lk-date{position:absolute;left:0;right:0;top:calc(var(--st) + 22px);text-align:center;font-size:21px;font-weight:600;color:rgb(255 255 255/.92)}
 .lk-time{position:absolute;left:0;right:0;top:calc(var(--st) + 44px);text-align:center;font-size:104px;font-weight:700;letter-spacing:-.02em;line-height:1;color:rgb(255 255 255/.95);font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgb(0 40 110/.18);font-family:"SF Pro Rounded","SF Pro Display",-apple-system,sans-serif}
-.lk-none{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,20px) + 150px);text-align:center;font-size:19px;font-weight:600;color:rgb(255 255 255/.85);text-shadow:0 1px 8px rgb(0 40 110/.2)}
-.lk-btn{position:absolute;bottom:calc(env(safe-area-inset-bottom,20px) + 30px);width:50px;height:50px;border-radius:50%;background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:grid;place-items:center}
+.lk-none{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom,0px),30px) + 150px);text-align:center;font-size:19px;font-weight:600;color:rgb(255 255 255/.85);text-shadow:0 1px 8px rgb(0 40 110/.2)}
+.lk-btn{position:absolute;bottom:calc(max(env(safe-area-inset-bottom,0px),30px) + 30px);width:50px;height:50px;border-radius:50%;background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:grid;place-items:center}
 .lk-btn.l{left:46px}.lk-btn.r{right:46px}
 @media (min-width:520px){.lk-btn{bottom:44px}.lk-none{bottom:170px}}
 </style>
@@ -112,7 +112,7 @@ html.strip .home.wall{background:linear-gradient(transparent 70%,#2a63b4 100%),u
 .it .s{align-self:flex-start;display:grid;justify-items:end;gap:6px;padding-top:2px}
 .it .s time{font-size:12px;color:var(--mut);white-space:nowrap}
 .it .s i{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff3b30;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
-.tabs{flex:none;display:flex;justify-content:space-around;padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 4px);border-top:1px solid var(--line);background:var(--bar)}
+.tabs{flex:none;display:flex;justify-content:space-around;padding:8px 0 calc(max(env(safe-area-inset-bottom,0px),30px) - 2px);border-top:1px solid var(--line);background:var(--bar)}
 .tabs span{display:grid;justify-items:center;gap:2px;font-size:10px;color:var(--mut);width:64px}
 .tabs span.on{color:var(--ink)}
 html.strip .tabs{padding-bottom:6px}
@@ -168,7 +168,7 @@ html.strip .tabs{padding-bottom:6px}
 .pay .btn{display:block;margin:10px 12px 12px;height:40px;width:calc(100% - 24px);border-radius:10px;background:#f2f3f6;border:1px solid #e3e4e9;color:#111114;font-weight:700;font-size:15px}
 .pay .btn:active{background:#ececf0}
 .pay .ft{display:flex;align-items:center;gap:6px;padding:9px 14px;border-top:1px solid #36363c;font-size:12px;color:var(--mut)}
-.ib{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 8px);background:var(--bar);border-top:1px solid var(--line)}
+.ib{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px calc(max(env(safe-area-inset-bottom,0px),30px) + 2px);background:var(--bar);border-top:1px solid var(--line)}
 html.strip .ib{padding-bottom:8px}
 @media (min-width:520px){.ib{padding-bottom:30px}}
 .ib .plus{width:36px;height:36px;display:grid;place-items:center;color:var(--mut);flex:none}
@@ -304,7 +304,7 @@ $('#list').innerHTML=CHATS.map(row).join('');
 
 /* backdrop colour under iOS's bottom strip follows the screen on show */
 const SA=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-const fit=()=>{const st=SA&&innerWidth<520&&screen.height-innerHeight>20;R.classList.toggle('strip',st);R.style.setProperty('--wh',screen.height+'px')};
+const fit=()=>{const st=false;R.classList.toggle('strip',st);R.style.setProperty('--wh',screen.height+'px')};
 const paint=c=>{R.style.background=c;document.body.style.background=innerWidth<520?c:''};
 const WALL=img=>`url(${img}) no-repeat center top / auto ${screen.height}px #2668bc`;
 let screenNow='lock';const setScreen=s=>{screenNow=s;const app=s==='app';paint(app?'#f7f7f9':'#2a63b4');ph.classList.toggle('light',app);$('#tc').setAttribute('content','#000000')};fit();setScreen('lock');addEventListener('resize',()=>{fit();setScreen(screenNow)});
