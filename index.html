@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" id="tc" content="#4f74a9">
+<meta name="theme-color" id="tc" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="폰화면">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -32,8 +32,7 @@ svg{display:block}
   body{display:grid;place-items:center;background:#1a1a1d}
   .phone{position:relative;inset:auto;width:402px;height:874px;border-radius:54px;box-shadow:0 0 0 11px #050506,0 0 0 13px #2c2c30,0 30px 80px rgb(0 0 0/.6)}
   .sb{display:flex;position:absolute;z-index:50;left:0;right:0;top:0;justify-content:space-between;align-items:center;height:54px;padding:0 34px 0 44px;font-weight:600;font-size:16px;pointer-events:none}
-  .phone.light .sb{color:#000}
-  .sb i{width:124px;height:36px;border-radius:20px;background:#000;position:absolute;left:50%;top:11px;transform:translateX(-50%)}
+    .sb i{width:124px;height:36px;border-radius:20px;background:#000;position:absolute;left:50%;top:11px;transform:translateX(-50%)}
   .phone{--st:54px}
 }
 .phone{--st:env(safe-area-inset-top,47px)}
@@ -78,7 +77,7 @@ svg{display:block}
 .lock.drag{transition:none}
 .lk-date{position:absolute;left:0;right:0;top:calc(var(--st) + 22px);text-align:center;font-size:21px;font-weight:600;color:rgb(255 255 255/.92)}
 .lk-time{position:absolute;left:0;right:0;top:calc(var(--st) + 44px);text-align:center;font-size:104px;font-weight:700;letter-spacing:-.02em;line-height:1;color:rgb(255 255 255/.95);font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgb(0 40 110/.18);font-family:"SF Pro Rounded","SF Pro Display",-apple-system,sans-serif}
-.lk-none{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,20px) + 150px);text-align:center;font-size:15px;font-weight:500;color:rgb(255 255 255/.7)}
+.lk-none{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,20px) + 150px);text-align:center;font-size:19px;font-weight:600;color:rgb(255 255 255/.85);text-shadow:0 1px 8px rgb(0 40 110/.2)}
 .lk-btn{position:absolute;bottom:calc(env(safe-area-inset-bottom,20px) + 30px);width:50px;height:50px;border-radius:50%;background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:grid;place-items:center}
 .lk-btn.l{left:46px}.lk-btn.r{right:46px}
 @media (min-width:520px){.lk-btn{bottom:44px}.lk-none{bottom:170px}}
@@ -86,7 +85,7 @@ svg{display:block}
   <section class="layer lock wall" id="lock" aria-label="잠금 화면">
     <div class="lk-date" id="lkDate">12월 5일 토요일</div>
     <div class="lk-time" id="lkTime">1:47</div>
-    <div class="lk-none">추가 알림 없음</div>
+    <div class="lk-none">새로운 알림 없음</div>
     <span class="lk-btn l"><svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M3 1h10v5l-2 3v13H5V9L3 6z"/><path d="M3 6h10"/><circle cx="8" cy="14" r="1.4" fill="#fff"/></svg></span>
     <span class="lk-btn r"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M7.5 3.5 9 1.5h6l1.5 2H21a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/><circle cx="12" cy="11" r="4"/></svg></span>
   </section>
@@ -95,6 +94,7 @@ svg{display:block}
 /* messenger app */
 .msg{z-index:3;color:var(--ink);background:var(--bg);opacity:0;transform:scale(.2);transform-origin:70% 92%;pointer-events:none;transition:transform .38s cubic-bezier(.2,.85,.25,1),opacity .2s}
 .msg.open{opacity:1;transform:none;pointer-events:auto}
+.msg::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--st);background:#000;z-index:10;pointer-events:none}
 .view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
 .lh{flex:none;padding:calc(var(--st) + 6px) 18px 6px;display:flex;align-items:center;justify-content:space-between}
 .lh h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
@@ -304,7 +304,7 @@ $('#list').innerHTML=CHATS.map(row).join('');
 const SA=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 const fit=()=>R.classList.toggle('strip',SA&&innerWidth<520&&screen.height-innerHeight>20);fit();addEventListener('resize',fit);
 const paint=c=>{R.style.background=c;document.body.style.background=innerWidth<520?c:''};
-let screenNow='lock';const setScreen=s=>{screenNow=s;const app=s==='app';paint(app?'#f7f7f9':'#2668bc');ph.classList.toggle('light',app);$('#tc').setAttribute('content',app?'#ffffff':'#4f74a9')};setScreen('lock');
+let screenNow='lock';const setScreen=s=>{screenNow=s;const app=s==='app';paint(app?'#f7f7f9':'#2668bc');ph.classList.toggle('light',app);$('#tc').setAttribute('content','#000000')};setScreen('lock');
 
 /* 1-2: swipe the lock screen up to reveal the home screen */
 const lock=$('#lock');let y0=null,dy=0,t0=0;
