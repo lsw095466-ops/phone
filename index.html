@@ -38,6 +38,8 @@ svg{display:block}
 .phone{--st:env(safe-area-inset-top,47px)}
 .list,.rmsgs{scrollbar-width:none}
 .list::-webkit-scrollbar,.rmsgs::-webkit-scrollbar{display:none;width:0;height:0}
+html.strip .lh{padding-top:calc(var(--st) + 30px)}
+html.strip .hd{padding-top:calc(var(--st) + 28px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -47,11 +49,11 @@ svg{display:block}
 
 <style>
 .wall{background:linear-gradient(rgb(0 0 0/.16),rgb(0 0 0/0) 38%),url(wall.jpg) center top/cover #2668bc}
-html.strip .wall{background-size:100% 100%,auto var(--wh)}
+html.strip .lock.wall{background:linear-gradient(rgb(0 0 0/.16),rgb(0 0 0/0) 38%),linear-gradient(transparent 78%,#2a63b4 100%),url(wall.jpg) center top/cover #2a63b4}
 /* home */
 .home{padding:calc(var(--st) + 22px) 22px 0}
 .home.wall{background:url(wall-blur.jpg) center top/cover #2668bc}
-html.strip .home.wall{background-size:auto var(--wh)}
+html.strip .home.wall{background:linear-gradient(transparent 70%,#2a63b4 100%),url(wall-blur.jpg) center top/cover #2a63b4}
 .home::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.12);pointer-events:none}
 .grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 0;justify-items:center}
 .app{display:grid;justify-items:center;gap:6px;width:76px}
@@ -78,7 +80,7 @@ html.strip .home.wall{background-size:auto var(--wh)}
 .lock.drag{transition:none}
 .lk-date{position:absolute;left:0;right:0;top:calc(var(--st) + 22px);text-align:center;font-size:21px;font-weight:600;color:rgb(255 255 255/.92)}
 .lk-time{position:absolute;left:0;right:0;top:calc(var(--st) + 44px);text-align:center;font-size:104px;font-weight:700;letter-spacing:-.02em;line-height:1;color:rgb(255 255 255/.95);font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgb(0 40 110/.18);font-family:"SF Pro Rounded","SF Pro Display",-apple-system,sans-serif}
-.lk-none{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,20px) + 150px);text-align:center;font-size:28px;font-weight:600;color:rgb(255 255 255/.88);text-shadow:0 1px 8px rgb(0 40 110/.2)}
+.lk-none{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,20px) + 150px);text-align:center;font-size:19px;font-weight:600;color:rgb(255 255 255/.85);text-shadow:0 1px 8px rgb(0 40 110/.2)}
 .lk-btn{position:absolute;bottom:calc(env(safe-area-inset-bottom,20px) + 30px);width:50px;height:50px;border-radius:50%;background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:grid;place-items:center}
 .lk-btn.l{left:46px}.lk-btn.r{right:46px}
 @media (min-width:520px){.lk-btn{bottom:44px}.lk-none{bottom:170px}}
@@ -96,7 +98,7 @@ html.strip .home.wall{background-size:auto var(--wh)}
 .msg{z-index:3;color:var(--ink);background:var(--bg);opacity:0;transform:scale(.2);transform-origin:70% 92%;pointer-events:none;transition:transform .38s cubic-bezier(.2,.85,.25,1),opacity .2s}
 .msg.open{opacity:1;transform:none;pointer-events:auto}
 .view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
-.lh{flex:none;padding:calc(var(--st) + 6px) 18px 6px;display:flex;align-items:center;justify-content:space-between}
+.lh{flex:none;padding:calc(var(--st) + 6px) 18px 6px;background:var(--bg);display:flex;align-items:center;justify-content:space-between}
 .lh h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
 .lh .ic2{display:flex;gap:16px}
 .list{flex:1;overflow-y:auto;padding:6px 0 0}
@@ -305,7 +307,7 @@ const SA=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 const fit=()=>{const st=SA&&innerWidth<520&&screen.height-innerHeight>20;R.classList.toggle('strip',st);R.style.setProperty('--wh',screen.height+'px')};
 const paint=c=>{R.style.background=c;document.body.style.background=innerWidth<520?c:''};
 const WALL=img=>`url(${img}) no-repeat center top / auto ${screen.height}px #2668bc`;
-let screenNow='lock';const setScreen=s=>{screenNow=s;const app=s==='app';paint(app?'#f7f7f9':s==='home'?WALL('wall-blur.jpg'):WALL('wall.jpg'));ph.classList.toggle('light',app);$('#tc').setAttribute('content','#000000')};fit();setScreen('lock');addEventListener('resize',()=>{fit();setScreen(screenNow)});
+let screenNow='lock';const setScreen=s=>{screenNow=s;const app=s==='app';paint(app?'#f7f7f9':'#2a63b4');ph.classList.toggle('light',app);$('#tc').setAttribute('content','#000000')};fit();setScreen('lock');addEventListener('resize',()=>{fit();setScreen(screenNow)});
 
 /* 1-2: swipe the lock screen up to reveal the home screen */
 const lock=$('#lock');let y0=null,dy=0,t0=0;
